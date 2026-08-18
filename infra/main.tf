@@ -75,11 +75,11 @@ resource "azurerm_kubernetes_cluster" "main" {
   kubernetes_version  = var.kubernetes_version
   sku_tier            = var.environment == "prod" ? "Standard" : "Free"
 
-  private_cluster_enabled          = var.private_cluster_enabled
-  local_account_disabled           = true
-  oidc_issuer_enabled              = true
-  workload_identity_enabled        = true
-  azure_policy_enabled             = true
+  private_cluster_enabled           = var.private_cluster_enabled
+  local_account_disabled            = true
+  oidc_issuer_enabled               = true
+  workload_identity_enabled         = true
+  azure_policy_enabled              = true
   role_based_access_control_enabled = true
 
   api_server_access_profile {
