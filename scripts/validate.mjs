@@ -20,7 +20,7 @@ async function files(dir = root) {
   return out;
 }
 
-await check('required portfolio files exist', async () => {
+await check('required blueprint files exist', async () => {
   for (const path of ['README.md','CLAIMS.md','SECURITY.md','CONTRIBUTING.md','Dockerfile','infra/main.tf','helm/reliability-api/Chart.yaml','ops/SLO.md','ops/GAME_DAY.md','.github/workflows/ci.yml','.github/workflows/deploy.yml','.github/dependabot.yml']) assert.ok((await text(path)).length > 20, path);
 });
 await check('JSON artifacts parse', async () => {
@@ -54,21 +54,30 @@ await check('production HPA, PDB, and CI render path are coherent', async () => 
   assert.match(ci, /rendered-prod\.yaml/);
 });
 await check('public identity and deployment guardrails are coherent', async () => {
-  const identity = 'aan11880-hash/azure-aks-sre-portfolio';
+  const identity = 'aan11880-hash/azure-aks-sre-blueprint';
   const readme = await text('README.md');
   const values = await text('helm/reliability-api/values.yaml');
   const tf = await text('infra/main.tf');
+  const vars = await text('infra/variables.tf');
   const rule = await text('helm/reliability-api/templates/prometheusrule.yaml');
   const ci = await text('.github/workflows/ci.yml');
   const deploy = await text('.github/workflows/deploy.yml');
   const all = [readme, values, tf, rule, ci, deploy].join('\n');
   assert.match(readme, new RegExp(identity));
-  assert.match(values, /ghcr\.io\/aan11880-hash\/azure-aks-sre-portfolio\/reliability-api/);
+  assert.match(values, /ghcr\.io\/aan11880-hash\/azure-aks-sre-blueprint\/reliability-api/);
   for (const path of ['high-error-rate.md', 'high-latency.md']) {
     assert.match(tf, new RegExp(`github\\.com/${identity}/blob/main/ops/runbooks/${path}`));
     assert.match(rule, new RegExp(`github\\.com/${identity}/blob/main/ops/runbooks/${path}`));
   }
   assert.doesNotMatch(all, /ORG\/REPO|ghcr\.io\/example|example\/reliability-api/);
+  const legacyWord = ['port', 'folio'].join('');
+  const legacySlug = ['azure-aks-sre', legacyWord].join('-');
+  const legacyJapanese = '\u30dd\u30fc\u30c8\u30d5\u30a9\u30ea\u30aa';
+  assert.doesNotMatch(all, new RegExp(`${legacySlug}|${legacyWord}|${legacyJapanese}`, 'i'));
+  assert.match(vars, /owner\s*=\s*"blueprint"/);
+  assert.match(ci, /ghcr\.io\/\$\{\{ github\.repository \}\}\/reliability-api/);
+  assert.match(ci, /org\.opencontainers\.image\.source=https:\/\/github\.com\/\$\{\{ github\.repository \}\}/);
+  assert.match(ci, /org\.opencontainers\.image\.revision=\$\{\{ github\.sha \}\}/);
   assert.match(ci, /provenance:\s*true/);
   assert.match(ci, /sbom:\s*true/);
   assert.match(ci, /attest-build-provenance@v2/);
@@ -78,7 +87,7 @@ await check('public identity and deployment guardrails are coherent', async () =
   assert.match(deploy, /id-token:\s*write/);
   assert.match(deploy, /--atomic/);
   assert.match(deploy, /--wait/);
-  assert.match(deploy, /IMAGE_REPOSITORY:\s*ghcr\.io\/aan11880-hash\/azure-aks-sre-portfolio\/reliability-api/);
+  assert.match(deploy, /IMAGE_REPOSITORY:\s*ghcr\.io\/\$\{\{ github\.repository \}\}\/reliability-api/);
 });
 await check('container and pod run non-root with restricted security', async () => {
   assert.match(await text('Dockerfile'), /USER 10001:10001/);

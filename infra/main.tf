@@ -255,7 +255,7 @@ resource "azurerm_monitor_alert_prometheus_rule_group" "slo" {
     }
     annotations = {
       summary     = "Reliability API fast error-budget burn"
-      runbook_url = "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-error-rate.md"
+      runbook_url = "https://github.com/aan11880-hash/azure-aks-sre-blueprint/blob/main/ops/runbooks/high-error-rate.md"
     }
     labels = { service = "reliability-api", severity = "page" }
   }
@@ -272,7 +272,7 @@ resource "azurerm_monitor_alert_prometheus_rule_group" "slo" {
     }
     annotations = {
       summary     = "Reliability API p95 latency exceeds 250ms"
-      runbook_url = "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-latency.md"
+      runbook_url = "https://github.com/aan11880-hash/azure-aks-sre-blueprint/blob/main/ops/runbooks/high-latency.md"
     }
     labels = { service = "reliability-api", severity = "ticket" }
   }

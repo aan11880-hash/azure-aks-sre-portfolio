@@ -1,8 +1,8 @@
-# Azure AKS Reliability API — SRE ポートフォリオ
+# Azure AKS Reliability Blueprint — SRE Reference Implementation
 
-[![CI](https://github.com/aan11880-hash/azure-aks-sre-portfolio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aan11880-hash/azure-aks-sre-portfolio/actions/workflows/ci.yml)
+[![CI](https://github.com/aan11880-hash/azure-aks-sre-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aan11880-hash/azure-aks-sre-blueprint/actions/workflows/ci.yml)
 
-Azure / AKS / SRE コンサルティングの設計判断を、動く小さな API から IaC、運用まで一本につないだ日本語主体のポートフォリオです。架空の stateless quote API は health/readiness/Prometheus metrics と認可付き deterministic fault injection を持ちます。**これは設計・ローカル検証・GitHub Actions の証拠を示すポートフォリオであり、Azure には未デプロイで、課金リソースは一切作成していません。** 実測範囲は [CLAIMS.md](CLAIMS.md) と [validation report](validation-report.md) に分離しています。
+Azure / AKS / SRE コンサルティングの設計判断を、動く小さな API から IaC、運用まで一本につないだ日本語主体のリファレンス実装です。架空の stateless quote API は health/readiness/Prometheus metrics と認可付き deterministic fault injection を持ちます。**これは Azure 設計、ローカル検証、GitHub Actions の証拠を示すリファレンス実装であり、Azure には未デプロイで、課金リソースは一切作成していません。** 実測範囲は [CLAIMS.md](CLAIMS.md) と [validation report](validation-report.md) に分離しています。
 
 面接で最初に確認してほしいもの: [証拠台帳](CLAIMS.md)、[CI workflow](.github/workflows/ci.yml)、[承認付き deploy workflow](.github/workflows/deploy.yml)、[runbook](ops/runbooks/high-error-rate.md)。
 
@@ -30,7 +30,7 @@ Azure CNI Overlay + Cilium で IP 消費を抑えつつ NetworkPolicy を強制�
 要件: Node 22–24。依存 package はありません。
 
 ```powershell
-cd C:\path\to\azure-aks-sre-portfolio
+cd C:\path\to\azure-aks-sre-blueprint
 npm test
 npm run validate
 $env:DRILL_TOKEN = 'local-only-random-value'
@@ -80,7 +80,7 @@ CONTRIBUTING.md              小さな変更と証拠境界の手順
 
 ## Delivery / security
 
-PR は test、Terraform、Helm の dev/prod 両 render、kubeconform、Trivy、Checkov を gate。main の container job は `ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api:sha-<commit>` を公開し、build digest に対する SBOM/provenance attestation を発行します。これは image build/publish の証拠であり、AKS rollout の証拠ではありません。
+PR は test、Terraform、Helm の dev/prod 両 render、kubeconform、Trivy、Checkov を gate。main の container job は `ghcr.io/aan11880-hash/azure-aks-sre-blueprint/reliability-api:sha-<commit>` を公開し、build digest に対する SBOM/provenance attestation を発行します。これは image build/publish の証拠であり、AKS rollout の証拠ではありません。リポジトリ rename 後の新名称での CI/GHCR evidence は supervisor の run 情報待ちで **PENDING** です。
 
 deploy は手動 `workflow_dispatch`、GitHub Environment reviewer、Azure federated credential (OIDC) を前提とし、client secret は使いません。private AKS に到達できる `self-hosted`, `linux`, `x64`, `aks-private` runner だけを選び、入力 digest を Helm に渡して `--atomic --wait` します。runner、Environment approval、OIDC federated credential、Azure/AKS variables は未構成なので、[deploy workflow](.github/workflows/deploy.yml) は **NOT_RUN** です。Azure 認証・plan/apply・resource creation・rollout・SLO/障害測定の結果をこのリポジトリは主張しません。
 

@@ -62,5 +62,5 @@ variable "sre_alert_email" {
 }
 variable "tags" {
   type    = map(string)
-  default = { owner = "portfolio", managed-by = "terraform" }
+  default = { owner = "blueprint", managed-by = "terraform" }
 }

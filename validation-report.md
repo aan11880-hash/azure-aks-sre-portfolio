@@ -13,17 +13,22 @@
 | `npm run validate` | PASS: 11 checks / 0 failures（identity、runbook、deploy runner、container evidence guardrail を含む） |
 | `npm ci --ignore-scripts` | PASS: audited 1 package / 0 vulnerabilities（外部 runtime dependencies なし） |
 
-## Historical verified GitHub Actions baseline
+## Pre-rename historical verified GitHub Actions baseline
 
 - Implementation commit: `5f9e948f2c55a5b79374f103f2b05eeea6c5f99c`
-- Workflow run: [32110450686](https://github.com/aan11880-hash/azure-aks-sre-portfolio/actions/runs/32110450686) — **success**
+- Workflow run (pre-rename repository; link resolves through the renamed repository): [32110450686](https://github.com/aan11880-hash/azure-aks-sre-blueprint/actions/runs/32110450686) — **success**
 - The run succeeded for `npm ci` / `npm test` / `npm run validate`; Terraform `fmt`, `init -backend=false`, `validate`; Helm lint and dev/prod render; kubeconform; Trivy; and blocking Checkov Terraform/Kubernetes/Dockerfile jobs.
 - The container job succeeded for image build/push with SBOM/provenance and attestation push.
 - Image tag: `sha-5f9e948f2c55a5b79374f103f2b05eeea6c5f99c`
+- Pre-rename full GHCR URI (preserved historical artifact): `ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api:sha-5f9e948f2c55a5b79374f103f2b05eeea6c5f99c`
 - Subject digest: `sha256:915f9df64e9cc3f788a8802aac315fab69cefb9c6a7f10d38c66eaf933a16d24`
-- Attestation: [GitHub attestation 41292773](https://github.com/aan11880-hash/azure-aks-sre-portfolio/attestations/41292773)
-- GHCR package public visibility / anonymous pull is **UNVERIFIED**: push succeeded, but the token used for verification lacked `read:packages`, so anonymous pull was not measured.
-- This is an as-of baseline for the implementation commit. Later docs-only commits do not retroactively change the result of this run.
+- Attestation (pre-rename artifact; link resolves through the renamed repository): [GitHub attestation 41292773](https://github.com/aan11880-hash/azure-aks-sre-blueprint/attestations/41292773)
+- Pre-rename GHCR package public visibility / anonymous pull is **UNVERIFIED**: push succeeded, but the token used for verification lacked `read:packages`, so anonymous pull was not measured.
+- This is an as-of baseline for the pre-rename implementation commit. Later rename/docs commits do not retroactively change the result of this run.
+
+## Post-rename evidence status
+
+New-name `azure-aks-sre-blueprint` CI/GHCR evidence is **PENDING** until the supervisor supplies a post-rename run URL and conclusion. New-name GHCR public visibility / anonymous pull remains **UNVERIFIED**.
 
 ## NOT_RUN_LOCALLY（Windows tool 不在）
 

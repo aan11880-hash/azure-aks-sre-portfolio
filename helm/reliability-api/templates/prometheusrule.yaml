@@ -20,12 +20,12 @@ spec:
           labels: { severity: page, service: reliability-api }
           annotations:
             summary: "Reliability API fast error-budget burn"
-            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-error-rate.md"
+            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-blueprint/blob/main/ops/runbooks/high-error-rate.md"
         - alert: ReliabilityApiSlowResponses
           expr: histogram_quantile(0.95, sum by (le) (rate(reliability_api_request_duration_seconds_bucket[10m]))) > 0.25
           for: 10m
           labels: { severity: ticket, service: reliability-api }
           annotations:
             summary: "Reliability API p95 latency exceeds 250ms"
-            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-latency.md"
+            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-blueprint/blob/main/ops/runbooks/high-latency.md"
 {{- end }}

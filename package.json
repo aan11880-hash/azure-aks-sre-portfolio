@@ -2,7 +2,7 @@
   "name": "aks-reliability-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Dependency-free SRE drill API for an AKS portfolio",
+  "description": "Dependency-free SRE drill API for an AKS reference implementation",
   "engines": { "node": ">=22 <25" },
   "scripts": {
     "start": "node src/server.js",

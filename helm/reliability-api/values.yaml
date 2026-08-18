@@ -2,7 +2,7 @@ replicaCount: 2
 image:
   # User-supplied example input only; CI emits the immutable sha-<commit> tag and digest.
   # This repository has no deployed image state.
-  repository: ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api
+  repository: ghcr.io/aan11880-hash/azure-aks-sre-blueprint/reliability-api
   tag: "sha-user-supplied"
   digest: ""
   pullPolicy: IfNotPresent

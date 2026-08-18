@@ -64,8 +64,11 @@ jobs:
         with:
           context: .
           push: true
-          tags: ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api:sha-${{ github.sha }}
+          tags: ghcr.io/${{ github.repository }}/reliability-api:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
           provenance: true
           sbom: true
       - uses: actions/attest-build-provenance@v2
-        with: { subject-name: 'ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api', subject-digest: '${{ steps.build.outputs.digest }}', push-to-registry: true }
+        with: { subject-name: 'ghcr.io/${{ github.repository }}/reliability-api', subject-digest: '${{ steps.build.outputs.digest }}', push-to-registry: true }

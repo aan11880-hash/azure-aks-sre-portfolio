@@ -44,6 +44,6 @@ jobs:
         run: helm upgrade --install reliability-api helm/reliability-api --namespace reliability --create-namespace --values "helm/reliability-api/values/${VALUES_FILE}.yaml" --set-string image.repository="$IMAGE_REPOSITORY" --set-string image.digest="$IMAGE_DIGEST" --wait --atomic --timeout 5m
         env:
           VALUES_FILE: ${{ inputs.environment == 'production' && 'prod' || 'dev' }}
-          IMAGE_REPOSITORY: ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api
+          IMAGE_REPOSITORY: ghcr.io/${{ github.repository }}/reliability-api
           IMAGE_DIGEST: ${{ inputs.image_digest }}
       - run: kubectl -n reliability rollout status deployment/reliability-api-reliability-api --timeout=5m
