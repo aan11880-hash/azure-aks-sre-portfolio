@@ -19,7 +19,7 @@ jobs:
       - run: terraform -chdir=infra fmt -check -recursive
       - run: terraform -chdir=infra init -backend=false
       - run: terraform -chdir=infra validate
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with: { version: v3.18.4 }
       - run: helm lint helm/reliability-api
       - run: helm template demo helm/reliability-api --namespace reliability -f helm/reliability-api/values/dev.yaml > rendered-dev.yaml
