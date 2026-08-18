@@ -80,7 +80,7 @@ CONTRIBUTING.md              小さな変更と証拠境界の手順
 
 ## Delivery / security
 
-PR は test、Terraform、Helm の dev/prod 両 render、kubeconform、Trivy、Checkov を gate。main の container job は `ghcr.io/aan11880-hash/azure-aks-sre-blueprint/reliability-api:sha-<commit>` を公開し、build digest に対する SBOM/provenance attestation を発行します。これは image build/publish の証拠であり、AKS rollout の証拠ではありません。リポジトリ rename 後の新名称での CI/GHCR evidence は supervisor の run 情報待ちで **PENDING** です。
+PR は test、Terraform、Helm の dev/prod 両 render、kubeconform、Trivy、Checkov を gate。main の container job は `ghcr.io/aan11880-hash/azure-aks-sre-blueprint/reliability-api:sha-<commit>` を公開し、build digest に対する SBOM/provenance attestation を発行します。rename implementation commit `b8b892173f58e89ca15d786bf4e0def5cf8eefa8` の fixed-as-of [CI run 32123820928](https://github.com/aan11880-hash/azure-aks-sre-blueprint/actions/runs/32123820928) は success で、新 GHCR image の anonymous manifest accessibility は subject digest `sha256:201247f4c51e94643dab051422320db5660e69d68834bc82e3dae3684d50d642` との一致により verified です。詳細は [CLAIMS.md](CLAIMS.md) と [validation report](validation-report.md) を参照してください。これは image build/publish の証拠であり、AKS rollout の証拠ではありません。
 
 deploy は手動 `workflow_dispatch`、GitHub Environment reviewer、Azure federated credential (OIDC) を前提とし、client secret は使いません。private AKS に到達できる `self-hosted`, `linux`, `x64`, `aks-private` runner だけを選び、入力 digest を Helm に渡して `--atomic --wait` します。runner、Environment approval、OIDC federated credential、Azure/AKS variables は未構成なので、[deploy workflow](.github/workflows/deploy.yml) は **NOT_RUN** です。Azure 認証・plan/apply・resource creation・rollout・SLO/障害測定の結果をこのリポジトリは主張しません。
 
