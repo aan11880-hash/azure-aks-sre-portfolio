@@ -28,7 +28,7 @@ jobs:
         with: { args: "-strict -summary -ignore-missing-schemas rendered-dev.yaml rendered-prod.yaml" }
       - uses: aquasecurity/trivy-action@0.33.1
         with: { scan-type: fs, scan-ref: '.', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
-      - uses: bridgecrewio/checkov-action@12.3058.0
+      - uses: bridgecrewio/checkov-action@v12.3117.0
         with: { directory: '.', framework: 'terraform,kubernetes,dockerfile', quiet: true, soft_fail: false }
   container:
     runs-on: ubuntu-24.04
