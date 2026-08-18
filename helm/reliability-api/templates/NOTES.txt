@@ -1,0 +1,7 @@
+1. Verify rollout:
+   kubectl rollout status deployment/{{ include "reliability-api.fullname" . }}
+2. Local smoke test:
+   kubectl port-forward svc/{{ include "reliability-api.fullname" . }} 8080:{{ .Values.service.port }}
+   curl http://localhost:8080/healthz
+3. Fault injection is OFF by default. Enable only in an approved drill namespace with an existing Secret.
+4. ServiceMonitor uses Azure Managed Prometheus azmonitoring CRD. ossPrometheusRule is a separate disabled-by-default Prometheus Operator path; Azure SLO rules are Terraform resources.

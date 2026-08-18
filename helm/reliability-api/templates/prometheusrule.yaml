@@ -1,0 +1,30 @@
+{{- if .Values.monitoring.ossPrometheusRule.enabled }}
+# Optional OSS Prometheus Operator path only. Azure Managed Prometheus rules live in Terraform.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: {{ include "reliability-api.fullname" . }}
+  labels: {{- toYaml .Values.monitoring.ossPrometheusRule.labels | nindent 4 }}
+spec:
+  groups:
+    - name: reliability-api.slo
+      rules:
+        - record: job:reliability_api_requests:rate5m
+          expr: sum(rate(reliability_api_requests_total[5m]))
+        - record: job:reliability_api_errors:ratio_rate5m
+          expr: sum(rate(reliability_api_failures_total[5m])) / clamp_min(sum(rate(reliability_api_requests_total[5m])), 0.001)
+        - alert: ReliabilityApiHighErrorBudgetBurn
+          expr: job:reliability_api_errors:ratio_rate5m > (14.4 * 0.001)
+          for: 5m
+          labels: { severity: page, service: reliability-api }
+          annotations:
+            summary: "Reliability API fast error-budget burn"
+            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-error-rate.md"
+        - alert: ReliabilityApiSlowResponses
+          expr: histogram_quantile(0.95, sum by (le) (rate(reliability_api_request_duration_seconds_bucket[10m]))) > 0.25
+          for: 10m
+          labels: { severity: ticket, service: reliability-api }
+          annotations:
+            summary: "Reliability API p95 latency exceeds 250ms"
+            runbook_url: "https://github.com/aan11880-hash/azure-aks-sre-portfolio/blob/main/ops/runbooks/high-latency.md"
+{{- end }}

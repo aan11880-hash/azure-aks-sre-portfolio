@@ -1,0 +1,4 @@
+nodejs 24.6.0
+terraform 1.12.2
+helm 3.18.4
+kubectl 1.35.0

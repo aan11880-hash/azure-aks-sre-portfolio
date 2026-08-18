@@ -1,0 +1,9 @@
+.git
+.github
+infra
+helm
+ops
+scripts
+test
+node_modules
+validation-report.md

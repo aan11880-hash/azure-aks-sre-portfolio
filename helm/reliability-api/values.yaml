@@ -1,0 +1,44 @@
+replicaCount: 2
+image:
+  # User-supplied example input only; CI emits the immutable sha-<commit> tag and digest.
+  # This repository has no deployed image state.
+  repository: ghcr.io/aan11880-hash/azure-aks-sre-portfolio/reliability-api
+  tag: "sha-user-supplied"
+  digest: ""
+  pullPolicy: IfNotPresent
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+podAnnotations: {}
+podLabels: {}
+service:
+  type: ClusterIP
+  port: 80
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits: { cpu: 500m, memory: 128Mi }
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+pdb: { enabled: true, minAvailable: 1 }
+networkPolicy:
+  enabled: true
+  ingressNamespaceSelector: { matchLabels: { kubernetes.io/metadata.name: ingress-nginx } }
+monitoring:
+  serviceMonitor: { enabled: false, interval: 30s, labels: {} }
+  ossPrometheusRule: { enabled: false, labels: {} } # requires a separately installed Prometheus Operator
+faultInjection:
+  enabled: false
+  existingSecret: ""
+  secretKey: drill-token
+nodeSelector: { workload: apps }
+tolerations: []
+affinity: {}
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: DoNotSchedule
+    labelSelector: { matchLabels: { app.kubernetes.io/name: reliability-api } }

@@ -1,0 +1,12 @@
+node_modules/
+.terraform/
+*.tfvars
+!*.tfvars.example
+*.tfstate
+*.tfstate.*
+*.tfplan
+rendered*.yaml
+.env
+*.env
+*.log
+.DS_Store

@@ -1,0 +1,8 @@
+prefix                  = "aks-sre-demo"
+location                = "japaneast"
+environment             = "dev"
+private_cluster_enabled = true
+enable_grafana          = false # opt-in: additional cost
+# For prod, set sre_alert_email outside Git to an approved on-call distribution list.
+# kubernetes_version    = "1.35" # confirm region availability immediately before apply
+# authorized_ip_ranges  = ["203.0.113.10/32"] # only for a non-private dev cluster
