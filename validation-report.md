@@ -3,6 +3,7 @@
 - 実行日時: 2026-08-18 (Asia/Tokyo)
 - 実行場所: Windows PowerShell 7.6.3 / Node v24.18.0 / npm 11.16.0
 - Azure 認証・resource creation: 実施なし
+- License: 未選択（この baseline に `LICENSE` ファイルは含まれない）
 
 ## VERIFIED_LOCAL
 
@@ -12,23 +13,41 @@
 | `npm run validate` | PASS: 11 checks / 0 failures（identity、runbook、deploy runner、container evidence guardrail を含む） |
 | `npm ci --ignore-scripts` | PASS: audited 1 package / 0 vulnerabilities（外部 runtime dependencies なし） |
 
-## NOT_RUN（ツール不在）
+## Historical verified GitHub Actions baseline
 
-初回 tool probe で `docker`, `kubectl`, `helm`, `terraform`, `kind`, `trivy`, `checkov`, `az` は利用不可。このため次は実行していません。
+- Implementation commit: `5f9e948f2c55a5b79374f103f2b05eeea6c5f99c`
+- Workflow run: [32110450686](https://github.com/aan11880-hash/azure-aks-sre-portfolio/actions/runs/32110450686) — **success**
+- The run succeeded for `npm ci` / `npm test` / `npm run validate`; Terraform `fmt`, `init -backend=false`, `validate`; Helm lint and dev/prod render; kubeconform; Trivy; and blocking Checkov Terraform/Kubernetes/Dockerfile jobs.
+- The container job succeeded for image build/push with SBOM/provenance and attestation push.
+- Image tag: `sha-5f9e948f2c55a5b79374f103f2b05eeea6c5f99c`
+- Subject digest: `sha256:915f9df64e9cc3f788a8802aac315fab69cefb9c6a7f10d38c66eaf933a16d24`
+- Attestation: [GitHub attestation 41292773](https://github.com/aan11880-hash/azure-aks-sre-portfolio/attestations/41292773)
+- GHCR package public visibility / anonymous pull is **UNVERIFIED**: push succeeded, but the token used for verification lacked `read:packages`, so anonymous pull was not measured.
+- This is an as-of baseline for the implementation commit. Later docs-only commits do not retroactively change the result of this run.
 
-- Docker multi-stage build / container runtime user / image scan / SBOM
-- `terraform fmt`, `terraform init`, `terraform validate`, provider schema validation, plan/apply
-- `helm lint`, `helm template`, kubeconform、kind smoke
-- Azure Monitor ingest、Grafana query、AKS pull/rollout、alert delivery
-- 負荷/zone failure/game day/rollback/recovery timing
+## NOT_RUN_LOCALLY（Windows tool 不在）
+
+初回 Windows tool probe で `docker`, `kubectl`, `helm`, `terraform`, `kind`, `trivy`, `checkov`, `az` は利用不可。このため次はローカルでは実行していません。上記 GitHub Actions baseline は別環境での実測です。
+
+- Docker multi-stage build / container runtime user / image scan / SBOM（GitHub Actions では成功）
+- `terraform fmt`, `terraform init`, `terraform validate`（GitHub Actions では成功）、provider schema validation の追加確認、plan/apply
+- `helm lint`, `helm template`, kubeconform（GitHub Actions では成功）、kind smoke
+
+## Azure / runtime boundary
+
+次は **NOT_RUN / REQUIRES_AZURE** です。GitHub Actions の build/push は AKS deploy の証拠ではありません。
+
+- Azure login、OIDC federation、Terraform plan/apply、resource creation、AKS/ACR/Monitor/Grafana 接続
+- AKS pull/rollout/deploy、Azure Monitor ingest、Grafana query、alert delivery、SLO measurement
+- 負荷試験、zone/node failure、game day、rollback、RTO/MTTR、cost measurement
 
 ## GitHub Actions
 
-公開後に `main` push の CI と container job を実測し、最終 run URL、conclusion、生成された GHCR image の digest/SBOM/provenance をこの欄へ追記します。deploy workflow は private-network runner、Environment approval、OIDC federated credential、Azure/AKS variables が未構成のため **NOT_RUN** です。
+上記の historical baseline が `main` push の CI と container job の実測です。`deploy-approved` は private-network runner、Environment approval、OIDC federated credential、Azure/AKS variables が未構成のため **NOT_RUN** です。
 
 ## Evidence boundary
 
-静的検査は Terraform provider または Helm renderer の代替ではありません。CI は dev/prod の両 render と専用 CLI/scans を実行する定義ですが、この report は CI 成功も Azure 成功も主張しません。ACR は public endpoint＋admin 無効＋Entra `AcrPull` で、Private Link/DNS は未実装です。Managed Prometheus は Azure CRD、DCE/DCR/association、Azure rule group/action group を宣言していますが、実 scrape/evaluation/notification は未確認です。
+GitHub Actions baseline は記載した commit の CI/container checks の成功を示しますが、Terraform provider または Helm renderer による Azure apply、AKS rollout、Azure runtime 成功の代替ではありません。ACR は public endpoint＋admin 無効＋Entra `AcrPull` で、Private Link/DNS は未実装です。Managed Prometheus は Azure CRD、DCE/DCR/association、Azure rule group/action group を宣言していますが、実 scrape/evaluation/notification は未確認です。
 
 ## 再検証（Managed Prometheus 整合性修正後）
 
