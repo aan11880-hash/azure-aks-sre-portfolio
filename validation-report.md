@@ -26,9 +26,16 @@
 - Pre-rename GHCR package public visibility / anonymous pull is **UNVERIFIED**: push succeeded, but the token used for verification lacked `read:packages`, so anonymous pull was not measured.
 - This is an as-of baseline for the pre-rename implementation commit. Later rename/docs commits do not retroactively change the result of this run.
 
-## Post-rename evidence status
+## Post-rename verified baseline（fixed as of 2026-08-18）
 
-New-name `azure-aks-sre-blueprint` CI/GHCR evidence is **PENDING** until the supervisor supplies a post-rename run URL and conclusion. New-name GHCR public visibility / anonymous pull remains **UNVERIFIED**.
+- Rename implementation commit: `b8b892173f58e89ca15d786bf4e0def5cf8eefa8`
+- Workflow run: [32123820928](https://github.com/aan11880-hash/azure-aks-sre-blueprint/actions/runs/32123820928) — **success**。`test-and-validate` と `container` の両 job が成功。
+- The run succeeded for npm, Terraform `fmt`/`init -backend=false`/`validate`, Helm lint/render, kubeconform, Trivy, blocking Checkov, container build/push, SBOM/provenance, and attestation.
+- Image: `ghcr.io/aan11880-hash/azure-aks-sre-blueprint/reliability-api:sha-b8b892173f58e89ca15d786bf4e0def5cf8eefa8`
+- Subject digest: `sha256:201247f4c51e94643dab051422320db5660e69d68834bc82e3dae3684d50d642`
+- Attestation: [GitHub attestation 41320109](https://github.com/aan11880-hash/azure-aks-sre-blueprint/attestations/41320109)
+- Anonymous GHCR manifest accessibility: **VERIFIED**。Unauthenticated manifest `HEAD` returned HTTP 200 and `Docker-Content-Digest` matched the subject digest. This does not claim AKS pull or runtime success.
+- This is a fixed-as-of baseline for the rename implementation commit. The final docs-only commit will have its own later CI run and is not retroactively represented here.
 
 ## NOT_RUN_LOCALLY（Windows tool 不在）
 
@@ -48,7 +55,7 @@ New-name `azure-aks-sre-blueprint` CI/GHCR evidence is **PENDING** until the sup
 
 ## GitHub Actions
 
-上記の historical baseline が `main` push の CI と container job の実測です。`deploy-approved` は private-network runner、Environment approval、OIDC federated credential、Azure/AKS variables が未構成のため **NOT_RUN** です。
+上記の pre-rename historical baseline と post-rename fixed-as-of baseline が `main` push の CI と container job の実測です。`deploy-approved` は private-network runner、Environment approval、OIDC federated credential、Azure/AKS variables が未構成のため **NOT_RUN** です。
 
 ## Evidence boundary
 
