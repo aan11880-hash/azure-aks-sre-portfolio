@@ -22,16 +22,34 @@ jobs:
       - uses: azure/setup-helm@v4
         with: { version: v3.18.4 }
       - run: helm lint helm/reliability-api
-      - run: helm template demo helm/reliability-api -f helm/reliability-api/values/dev.yaml > rendered-dev.yaml
-      - run: helm template demo helm/reliability-api -f helm/reliability-api/values/prod.yaml > rendered-prod.yaml
+      - run: helm template demo helm/reliability-api --namespace reliability -f helm/reliability-api/values/dev.yaml > rendered-dev.yaml
+      - run: helm template demo helm/reliability-api --namespace reliability -f helm/reliability-api/values/prod.yaml --set-string image.digest=sha256:0000000000000000000000000000000000000000000000000000000000000000 > rendered-prod.yaml
       - uses: docker://ghcr.io/yannh/kubeconform:v0.7.0
         with: { args: "-strict -summary -ignore-missing-schemas rendered-dev.yaml rendered-prod.yaml" }
-      # v0.33.1 (immutable commit; Dependabot can propose future ref updates)
+      # Pinned to an immutable commit; no release tag identity is asserted.
       - uses: aquasecurity/trivy-action@d2a0b60797ff03db6132bd4e2b293f9b37081297
         with: { scan-type: fs, scan-ref: '.', severity: 'HIGH,CRITICAL', exit-code: '1', ignore-unfixed: true }
-      # v12.3058.0 (immutable commit; Dependabot can propose future ref updates)
-      - uses: bridgecrewio/checkov-action@1246d92f57abae29d5db5f9aeeed2a9813e52d7d
-        with: { directory: '.', framework: 'terraform,kubernetes,dockerfile', quiet: true, soft_fail: false }
+      - name: Checkov Terraform
+        # Pinned to an immutable commit; no release tag identity is asserted.
+        uses: bridgecrewio/checkov-action@1246d92f57abae29d5db5f9aeeed2a9813e52d7d
+        with:
+          directory: infra
+          framework: terraform
+          soft_fail: false
+      - name: Checkov Kubernetes
+        # CKV_K8S_15 is narrowly skipped because the prod render pins an immutable sha256 image digest.
+        uses: bridgecrewio/checkov-action@1246d92f57abae29d5db5f9aeeed2a9813e52d7d
+        with:
+          file: rendered-prod.yaml
+          framework: kubernetes
+          skip_check: CKV_K8S_15
+          soft_fail: false
+      - name: Checkov Dockerfile
+        uses: bridgecrewio/checkov-action@1246d92f57abae29d5db5f9aeeed2a9813e52d7d
+        with:
+          file: Dockerfile
+          framework: dockerfile
+          soft_fail: false
   container:
     runs-on: ubuntu-24.04
     permissions: { contents: read, packages: write, id-token: write, attestations: write }

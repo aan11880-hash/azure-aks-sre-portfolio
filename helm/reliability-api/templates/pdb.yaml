@@ -1,7 +1,9 @@
 {{- if .Values.pdb.enabled }}
 apiVersion: policy/v1
 kind: PodDisruptionBudget
-metadata: { name: {{ include "reliability-api.fullname" . }} }
+metadata:
+  name: {{ include "reliability-api.fullname" . }}
+  namespace: {{ .Release.Namespace }}
 spec:
   minAvailable: {{ .Values.pdb.minAvailable }}
   selector:

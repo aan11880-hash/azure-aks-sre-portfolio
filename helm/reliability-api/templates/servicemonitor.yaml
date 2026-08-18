@@ -3,6 +3,7 @@ apiVersion: azmonitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
   name: {{ include "reliability-api.fullname" . }}
+  namespace: {{ .Release.Namespace }}
   labels: {{- toYaml .Values.monitoring.serviceMonitor.labels | nindent 4 }}
 spec:
   labelLimit: 63
