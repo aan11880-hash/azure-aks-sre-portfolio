@@ -29,7 +29,7 @@ jobs:
             sha256:*) ;;
             *) echo 'image_digest must start with sha256:' >&2; exit 1 ;;
           esac
-      - uses: azure/login@v2
+      - uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
