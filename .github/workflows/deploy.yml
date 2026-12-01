@@ -36,7 +36,7 @@ jobs:
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       - uses: azure/setup-kubectl@v4
         with: { version: v1.35.0 }
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with: { version: v3.18.4 }
       - run: az aks get-credentials --resource-group "$AKS_RESOURCE_GROUP" --name "$AKS_CLUSTER_NAME" --overwrite-existing
         env: { AKS_RESOURCE_GROUP: '${{ vars.AKS_RESOURCE_GROUP }}', AKS_CLUSTER_NAME: '${{ vars.AKS_CLUSTER_NAME }}' }
